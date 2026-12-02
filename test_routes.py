@@ -21,7 +21,7 @@ def test_homepage(client):
     assert b"Pretwo Lights" in response.data
     assert b"/static/scripts.js" in response.data
     for animation in ANIMATIONS:
-        label = f"{animation['name']} ({animation['mode']})".replace("'", "&#39;")
+        label = f"{animation['label']} ({animation['mode']})"
         assert label.encode() in response.data
     assert b"Northland" not in response.data
     assert b"Glacier" not in response.data

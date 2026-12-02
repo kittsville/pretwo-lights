@@ -27,6 +27,25 @@ MODES = {
     16: "opening and closing",
 }
 
+SCENE_NAMES = {
+    1: "Gradient",
+    2: "Jump",
+    3: "Breathe",
+    4: "Blink",
+    5: "Shooting Stars",
+    6: "Accumulation",
+    7: "Falling",
+    8: "Chasing Light",
+    9: "Drifting",
+    10: "Flowing Water",
+    11: "Rainbow",
+    12: "Flashing",
+    13: "Rebounding",
+    14: "Shuttling",
+    15: "Chaotic Flashing",
+    16: "Opening and Closing",
+}
+
 # Bit 7 is the segmented flag and bit 4 is direction in Tuya's setting byte.
 # The app also sets bits 5 and 6 on the phase-1 modes in the captures.
 SEGMENTED = 0x80
@@ -108,6 +127,7 @@ ANIMATIONS = (
 
 for _animation in ANIMATIONS:
     _animation["mode"] = decode_scene(base64.b64decode(_animation["scene"]))["mode"]
+    _animation["label"] = SCENE_NAMES[_animation["mode"]]
 
 
 def animation_by_id(animation_id):
