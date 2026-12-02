@@ -34,6 +34,13 @@
         <button id="random" type="button" class="btn btn-light">Random</button>
       </div>
 
+      <div id="animations">
+        <h4>Animation</h4>
+        {% for animation in animations %}
+        <button type="button" class="btn btn-light" animation="{{ animation.id }}">{{ animation.name }} ({{ animation.mode }})</button>
+        {% endfor %}
+      </div>
+
       <div>
         <h4>Power</h4>
         <button id="on" type="button" class="btn btn-light">On</button>

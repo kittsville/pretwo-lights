@@ -4,7 +4,8 @@ import time
 
 from flask import Flask, abort, jsonify, render_template, request
 
-from helpers.strip import StripError, read_state, set_rgb, turn_off, turn_on
+from helpers.scene import ANIMATIONS, animation_by_id
+from helpers.strip import StripError, read_state, set_rgb, set_scene, turn_off, turn_on
 
 cache_bust = int(time.time())
 app = Flask(__name__)
@@ -12,7 +13,7 @@ app = Flask(__name__)
 
 @app.route("/")
 def homepage():
-    return render_template("homepage.html", cacheBust=cache_bust)
+    return render_template("homepage.html", cacheBust=cache_bust, animations=ANIMATIONS)
 
 
 @app.route("/lights", methods=["POST"])
@@ -27,6 +28,15 @@ def lights():
 def random_color():
     red, green, blue = _hsv_to_rgb(random.random(), 1, 1)
     set_rgb(red, green, blue)
+    return "", 204
+
+
+@app.route("/scene/<animation_id>", methods=["POST"])
+def scene(animation_id):
+    animation = animation_by_id(animation_id)
+    if animation is None:
+        abort(404)
+    set_scene(animation["scene"])
     return "", 204
 
 

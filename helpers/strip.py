@@ -50,9 +50,32 @@ def turn_off():
         _touch()
 
 
+def set_scene(scene):
+    with _lock:
+        device = get_device()
+        _check(device.set_multiple_values({56: scene, 21: "scene", 20: True}))
+        _touch()
+        # The next status replies can still describe the previous mode. Read
+        # until the strip reports scene, so the caller's follow-up is current.
+        for _ in range(4):
+            result = device.status()
+            if not isinstance(result, dict) or "Err" in result:
+                continue
+            if _dps_get(result.get("dps") or {}, 21) == "scene":
+                break
+
+
 def read_state():
     with _lock:
-        result = _check(get_device().status())
+        device = get_device()
+        result = _check(device.status())
+        # A status read straight after a scene write can come back without the
+        # switch and mode. Ask again until those two are present.
+        for _ in range(3):
+            dps = result.get("dps") or {}
+            if _dps_get(dps, 20) is not None and _dps_get(dps, 21) is not None:
+                break
+            result = _check(device.status())
         return parse_status(result, _last_modified)
 
 

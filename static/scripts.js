@@ -48,6 +48,13 @@ picker.addEventListener('change', event => {
   sendColor(event.target.value);
 });
 
+document.querySelectorAll('button[animation]').forEach(button => {
+  button.addEventListener('click', () => {
+    post('scene/' + button.getAttribute('animation'));
+    button.blur();
+  });
+});
+
 document.getElementById('random').addEventListener('click', () => post('random'));
 document.getElementById('on').addEventListener('click', () => post('on'));
 document.getElementById('off').addEventListener('click', () => post('off'));

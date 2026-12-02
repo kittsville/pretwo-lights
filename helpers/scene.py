@@ -82,6 +82,41 @@ def to_base64(payload):
     return base64.b64encode(payload).decode()
 
 
+# One scene per mode. The eight from the local captures are the app's own bytes.
+# Party, Spring Outing, Wind Chime, Rainbow, Colour Marbles, Summer Train, and
+# Dream Sea are the same scenes from the published dreamlight list, expanded
+# back to the 8-byte colour records this strip stores. Accumulation is not in
+# that list: mode 6, the same forward whole-strip option as Spring Outing.
+ANIMATIONS = (
+    {"id": "valentines-day", "name": "Valentine's Day", "scene": "ASoBZGRgAABkARVkAAAAAGQBBWQAAAAAZAFFZAAAAABkAS9kAAAAAA=="},
+    {"id": "fireworks-at-sea", "name": "Fireworks at Sea", "scene": "ARgCZGTgAABkALI5AAAAAGQBCmQAAAAAZAEtZAAAAABkAT9kAAAAAA=="},
+    {"id": "sea-of-clouds", "name": "Sea of Clouds", "scene": "ARcDXl5gAABkADgvAAAAAGQAHlwAAAAAZADVRQAAAABkARpkAAAAAA=="},
+    {"id": "party", "name": "Party", "scene": "ASIEZGRgAABkANdcAAAAAGQAvFMAAAAAZAA3HgAAAABkACw/AAAAAGQBYT8AAAAA"},
+    {"id": "dream-meteor", "name": "Dream Meteor", "scene": "AUcFTU0AAABkAQNFAAAAAGQAwUMAAAAA"},
+    {"id": "accumulation", "name": "Accumulation", "scene": "AdIGMjIAAABkAABkAAAAAGQAHmQAAAAAZAAyZAAAAABkAHhkAAAAAA=="},
+    {"id": "spring-outing", "name": "Spring Outing", "scene": "AUkHDg4AAABkANo3AAAAAGQBUkEAAAAAZABcNwAAAAA="},
+    {"id": "night-service", "name": "Night Service", "scene": "AUoIMjIAAABkAPdQAAAAAGQAKU8AAAAAZAENOAAAAABkAKMnAAAAAA=="},
+    {"id": "wind-chime", "name": "Wind Chime", "scene": "AUsJMjIAAABkAQNFAAAAAGQAQToAAAAAZAAlSwAAAABkAF5CAAAAAA=="},
+    {"id": "iceland-blue", "name": "Iceland Blue", "scene": "ARUKUlLgAABkAMFhAAAAAGQAtDAAAAAAZAC1UgAAAABkAMRjAAAAAA=="},
+    {"id": "rainbow", "name": "Rainbow", "scene": "AckLMjIAAABkAABkAAAAAGQAKGQAAAAAZAA8ZAAAAABkAHhkAAAAAGQAtGQAAAAAZADwZAAAAABkAQ5kAAAAAGQBLGQAAAAA"},
+    {"id": "city-lights", "name": "City Lights", "scene": "AUwMMjIAAABkANhNAAAAAGQAwUMAAAAAZAEDRQAAAABkAFw3AAAAAA=="},
+    {"id": "colour-marbles", "name": "Colour Marbles", "scene": "AU0NMjIAAABkAChkAAAAAGQAXkIAAAAAZADBZAAAAABkAP9QAAAAAA=="},
+    {"id": "summer-train", "name": "Summer Train", "scene": "AU4OMjIAAABkAD5fAAAAAGQAvlwAAAAA"},
+    {"id": "cyberpunk", "name": "Cyberpunk", "scene": "AYIPMjIAAABkATxkAAAAAGQBEWQAAAAAZACzZAAAAAAAAAAAA+gB4Q=="},
+    {"id": "dream-sea", "name": "Dream Sea", "scene": "AVAQMjIAAABkAOZHAAAAAGQAZDwAAAAAZAEZTQAAAABkALg5AAAAAA=="},
+)
+
+for _animation in ANIMATIONS:
+    _animation["mode"] = decode_scene(base64.b64decode(_animation["scene"]))["mode"]
+
+
+def animation_by_id(animation_id):
+    for animation in ANIMATIONS:
+        if animation["id"] == animation_id:
+            return animation
+    return None
+
+
 def parade():
     """Flowing red, yellow, green, and blue. Scene id 200, unused by the app set."""
     colors = [

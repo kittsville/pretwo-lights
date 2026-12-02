@@ -138,26 +138,26 @@ Eight header bytes, then one or more colours of eight bytes. Two colours is 24 b
 | 6 | `0` |
 | 7 | `0` |
 
-The mode byte is Tuya's lamp-bead strip animation number. The component lists 16 and then stops: six from the first phase, ten from the second. There is no mode 0. Eight of them were in the captured library, and the scene names line up with the list, so the other eight are the remaining entries rather than numbers that still have to be discovered.
+The mode byte is Tuya's lamp-bead strip animation number. The component lists 16 and then stops: six from the first phase, ten from the second. There is no mode 0. Eight of them were in the captured library. The same numbering shows up in the published dreamlight scene list, which also has Party, Spring Outing, Wind Chime, a spectrum rainbow, Colour Marbles, Summer Train, and Dream Sea. Accumulation is the one mode that list does not include.
 
 | Mode | Effect | Seen in | Extra control |
 |---|---|---|---|
 | 1 | Gradient | Valentine's Day | Segmented |
 | 2 | Jump | Fireworks at sea | Segmented |
 | 3 | Breath | Sea of clouds, Northland | Segmented |
-| 4 | Blink | | Segmented |
+| 4 | Blink | Party | Segmented |
 | 5 | Shooting stars | Dream meteor | Direction, and a style: meteor, meteor shower, or colourful meteor |
 | 6 | Accumulation | | Direction, segmented |
-| 7 | Falling | | Direction, segmented |
+| 7 | Falling | Spring outing | Direction, segmented |
 | 8 | Chasing light | Night service | Direction |
-| 9 | Drifting | | Direction |
+| 9 | Drifting | Wind chime | Direction |
 | 10 | Flowing water | Iceland blue, Glacier express | Direction |
-| 11 | Rainbow | | Direction |
+| 11 | Rainbow | Spectrum rainbow | Direction |
 | 12 | Flashing | City lights | Segmented |
-| 13 | Rebounding | | Style: plain or colourful |
-| 14 | Shuttling | | |
+| 13 | Rebounding | Colour marbles | Style: plain or colourful |
+| 14 | Shuttling | Summer train | |
 | 15 | Chaotic flashing | Cyberpunk | |
-| 16 | Opening and closing | | Style: together or staggered |
+| 16 | Opening and closing | Dream sea | Style: together or staggered |
 
 Modes 1, 2, 3, 4, 10, and 11 are the first phase. In this capture the app set option bits 5 and 6 (`0x60`) on every first-phase scene and left them clear on the second-phase scenes. Modes 4 and 11 were not in the library, so that bit pattern is not yet seen for them. Dream meteor's option byte was `0`, which is the plain meteor, clockwise.
 
@@ -186,7 +186,7 @@ A colour entry leaves the white pair at zero. Cyberpunk's fourth entry is the op
 | City lights | 76 | 12 flashing | Blue, cyan, violet, yellow-green |
 | Cyberpunk | 130 | 15 chaotic flashing | Pink 316, violet 273, cyan 179, and one white |
 
-`helpers/scene.py` encodes this. `python -m helpers.scene` sends a scene of its own: id 200, flowing water, segmented, interval 50, red, yellow, green, and blue.
+`helpers/scene.py` encodes this. The homepage buttons are one scene per mode: the local captures, the published scenes named above expanded back to eight-byte colours, and an original accumulation (id 210, mode 6, forward, red, orange, gold, and green). `python -m helpers.scene` sends a scene of its own: id 200, flowing water, segmented, interval 50, red, yellow, green, and blue.
 
 ## Cloud
 

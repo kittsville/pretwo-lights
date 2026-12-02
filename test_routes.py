@@ -1,9 +1,11 @@
+import base64
 import json
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 import pytest
 
-from helpers.strip import StripError, parse_status
+from helpers.scene import ANIMATIONS, decode_scene
+from helpers.strip import StripError, parse_status, read_state, set_scene
 import server
 
 
@@ -18,6 +20,34 @@ def test_homepage(client):
     assert response.status_code == 200
     assert b"Pretwo Lights" in response.data
     assert b"/static/scripts.js" in response.data
+    for animation in ANIMATIONS:
+        label = f"{animation['name']} ({animation['mode']})".replace("'", "&#39;")
+        assert label.encode() in response.data
+    assert b"Northland" not in response.data
+    assert b"Glacier" not in response.data
+
+
+def test_animations_cover_every_mode():
+    modes = [decode_scene(base64.b64decode(animation["scene"]))["mode"] for animation in ANIMATIONS]
+    assert modes == list(range(1, 17))
+
+
+def test_scene(client):
+    with patch.object(server, "set_scene") as set_scene:
+        response = client.post("/scene/iceland-blue")
+    assert response.status_code == 204
+    set_scene.assert_called_once_with(server.animation_by_id("iceland-blue")["scene"])
+
+
+def test_scene_unknown(client):
+    response = client.post("/scene/northland")
+    assert response.status_code == 404
+
+
+def test_scene_device_error(client):
+    with patch.object(server, "set_scene", side_effect=StripError("no response from strip")):
+        response = client.post("/scene/cyberpunk")
+    assert response.status_code == 502
 
 
 def test_lights(client):
@@ -74,6 +104,31 @@ def test_state_device_error(client):
     with patch.object(server, "read_state", side_effect=StripError("no response from strip")):
         response = client.get("/state")
     assert response.status_code == 502
+
+
+def test_set_scene_waits_until_mode_is_scene():
+    device = MagicMock()
+    device.set_multiple_values.return_value = {"dps": {"20": True, "21": "scene"}}
+    device.status.side_effect = [
+        {"dps": {"20": True, "21": "colour", "24": "012c03e803e8"}},
+        {"dps": {"20": True, "21": "scene", "24": "008303e803e8"}},
+    ]
+    with patch("helpers.strip.get_device", return_value=device):
+        set_scene("abc")
+    assert device.status.call_count == 2
+
+
+def test_read_state_skips_partial_reply():
+    device = MagicMock()
+    device.status.side_effect = [
+        {"dps": {}},
+        {"dps": {"20": True, "21": "scene", "24": "008303e803e8"}},
+    ]
+    with patch("helpers.strip.get_device", return_value=device):
+        parsed = read_state()
+    assert parsed["on"] is True
+    assert parsed["mode"] == "scene"
+    assert parsed["color"] == {"h": 131, "s": 1000, "v": 1000}
 
 
 def test_parse_status_colour():
