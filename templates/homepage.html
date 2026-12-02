@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Pretwo Lights</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link rel="stylesheet" href="/static/bootstrap.min.css" />
+    <link rel="stylesheet" href="/static/styles.css?v={{ cacheBust }}" />
+  </head>
+  <body>
+      <div class="container">
+      <h1>Pretwo Lights</h1>
+
+      <div>
+          <label for="custom-color">Colour Picker:</label>
+          <input type="color" id="custom-color" name="head" value="#FF69B4">
+      </div>
+
+      <div id="single-colors">
+        <h4>Single Colour</h4>
+        <button type="button" class="btn btn-light" colors="Fuchsia">Fuchsia</button>
+        <button type="button" class="btn btn-light" colors="MediumTurquoise">Medium Turquoise</button>
+        <button type="button" class="btn btn-light" colors="Lime">Lime</button>
+        <button type="button" class="btn btn-light" colors="RebeccaPurple">Rebecca Purple</button>
+        <button type="button" class="btn btn-light" colors="DeepPink">Deep Pink</button>
+        <button type="button" class="btn btn-light" colors="Crimson">Crimson</button>
+        <button type="button" class="btn btn-light" colors="LawnGreen">Lawn Green</button>
+        <button type="button" class="btn btn-light" colors="Khaki">Khaki</button>
+        <button type="button" class="btn btn-light" colors="LightSalmon">Light Salmon</button>
+        <button type="button" class="btn btn-light" colors="Tomato">Tomato</button>
+        <button type="button" class="btn btn-light" colors="MediumSpringGreen">Medium Spring Green</button>
+        <button type="button" class="btn btn-light" colors="MistyRose">Misty Rose</button>
+        <button id="random" type="button" class="btn btn-light">Random</button>
+      </div>
+
+      <div>
+        <h4>Power</h4>
+        <button id="on" type="button" class="btn btn-light">On</button>
+        <button id="off" type="button" class="btn btn-light">Off</button>
+      </div>
+
+      <h5>Current Lighting</h5>
+      <div id="state"></div>
+
+      <div id="status"></div>
+    </div>
+
+    <script src="/static/chroma.min.js" type="text/javascript"></script>
+    <script src="/static/scripts.js?v={{ cacheBust }}" type="text/javascript"></script>
+  </body>
+</html>
